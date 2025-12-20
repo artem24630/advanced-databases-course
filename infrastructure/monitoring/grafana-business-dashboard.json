@@ -1,0 +1,524 @@
+{
+  "title": "Бизнес-метрики E-commerce",
+  "uid": "business-ecommerce",
+  "id": null,
+  "tags": [
+    "business",
+    "ecommerce",
+    "clickhouse"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Топ категорий по количеству товаров",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT\n    category_id,\n    total_products,\n    unique_sellers,\n    unique_brands,\n    round(total_price / total_products, 2) AS avg_price,\n    min_price,\n    max_price\nFROM ecom.catalog_by_category_mv\nORDER BY total_products DESC\nLIMIT 20",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "total_products",
+            "desc": true
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Топ брендов по количеству товаров",
+      "type": "table",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT\n    vendor,\n    total_products,\n    unique_sellers,\n    unique_categories,\n    round(total_price / total_products, 2) AS avg_price,\n    min_price,\n    max_price\nFROM ecom.catalog_by_brand_mv\nORDER BY total_products DESC\nLIMIT 30",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "total_products",
+            "desc": true
+          }
+        ]
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Покрытие каталога - товары без событий по категориям",
+      "type": "barchart",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "WITH products_with_events AS (\n    SELECT DISTINCT ContentUnitID\n    FROM ecom.raw_events\n),\ncategory_products AS (\n    SELECT category_id, offer_id\n    FROM ecom.ecom_offers FINAL\n)\nSELECT\n    cp.category_id,\n    count() AS total_products,\n    countIf(pwe.ContentUnitID IS NULL) AS products_without_events,\n    round(countIf(pwe.ContentUnitID IS NULL) * 100.0 / count(), 2) AS percentage_without_events\nFROM category_products AS cp\nLEFT JOIN products_with_events AS pwe ON cp.offer_id = pwe.ContentUnitID\nGROUP BY cp.category_id\nORDER BY percentage_without_events DESC\nLIMIT 20",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "Покрытие каталога - процент товаров без событий",
+      "type": "gauge",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "WITH total_products AS (\n    SELECT count() AS total\n    FROM ecom.ecom_offers FINAL\n),\nunique_events AS (\n    SELECT uniqExact(ContentUnitID) AS unique_products\n    FROM ecom.raw_events\n)\nSELECT\n    round((tp.total - LEAST(ue.unique_products, tp.total)) * 100.0 / tp.total, 2) AS coverage_percentage\nFROM total_products AS tp\nCROSS JOIN unique_events AS ue",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "min": 0,
+        "max": 100,
+        "thresholds": {
+          "mode": "absolute",
+          "steps": [
+            {
+              "value": 0,
+              "color": "green"
+            },
+            {
+              "value": 50,
+              "color": "yellow"
+            },
+            {
+              "value": 80,
+              "color": "red"
+            }
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "Активность по устройствам",
+      "type": "piechart",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 16
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT\n    DeviceTypeName AS device_type,\n    count() AS events_count\nFROM ecom.raw_events\nGROUP BY DeviceTypeName\nORDER BY events_count DESC",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right"
+        },
+        "pieType": "pie",
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "Активность по устройствам (временной ряд)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 16
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT\n    toStartOfHour(toDateTime(toDate(now()), Hour)) AS time,\n    DeviceTypeName AS device_type,\n    count() AS events_count\nFROM ecom.raw_events\nGROUP BY Hour, DeviceTypeName\nORDER BY Hour, DeviceTypeName",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {}
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "title": "Общая статистика каталога",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 24
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT count() AS total_products FROM ecom.ecom_offers",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "title": "Уникальных категорий",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 24
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT uniqExact(category_id) AS unique_categories FROM ecom.ecom_offers",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "title": "Уникальных брендов",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 24
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT uniqExact(vendor) AS unique_brands FROM ecom.ecom_offers",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "title": "Всего событий",
+      "type": "stat",
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 24
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "ff6hj85tjemf4b"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT count() AS total_events FROM ecom.raw_events",
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "ff6hj85tjemf4b"
+          }
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "text"
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "templating": {
+    "list": []
+  },
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "liveNow": false,
+  "weekStart": ""
+}

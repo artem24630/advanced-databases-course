@@ -25,6 +25,53 @@ services:
     networks:
       - monitoring
 
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse-dev
+    environment:
+      CLICKHOUSE_PASSWORD: changeme
+    ports:
+      - "8123:8123"  # HTTP интерфейс
+      - "9363:9363"  # Prometheus метрики
+      - "9000:9000"  # Native протокол
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+  # Веб-интерфейс для ClickHouse
+  clickhouse-ui:
+    image: spoonest/clickhouse-tabix-web-client:latest
+    container_name: clickhouse-ui
+    ports:
+      - "8080:80"
+    environment:
+      - CLICKHOUSE_SERVER=clickhouse
+      - CLICKHOUSE_PORT=8123
+    depends_on:
+      - clickhouse
+    restart: unless-stopped
+    networks:
+      - monitoring
+
+  # Экспортер метрик ClickHouse для Prometheus
+  clickhouse_exporter:
+    image: f1yegor/clickhouse-exporter:latest
+    container_name: clickhouse-exporter
+    environment:
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: 8123
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: changeme
+    ports:
+      - "9116:9116"
+    depends_on:
+      - clickhouse
+    restart: unless-stopped
+    networks:
+      - monitoring
+
   # Экспортер метрик PostgreSQL для Prometheus
   postgres_exporter:
     image: prometheuscommunity/postgres-exporter:latest
@@ -54,6 +101,7 @@ services:
       - "9090:9090"
     depends_on:
       - postgres_exporter
+      - clickhouse_exporter
     restart: unless-stopped
     networks:
       - monitoring
@@ -80,6 +128,7 @@ volumes:
   postgres_data:
   prometheus_data:
   grafana_data:
+  clickhouse_data:
 
 networks:
   monitoring:

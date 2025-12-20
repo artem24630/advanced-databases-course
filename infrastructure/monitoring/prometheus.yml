@@ -20,3 +20,11 @@ scrape_configs:
           instance: 'postgres-dev'
           database: 'myapp'
 
+  # Метрики ClickHouse через clickhouse_exporter
+  - job_name: 'clickhouse'
+    static_configs:
+      - targets: ['clickhouse_exporter:9116']
+        labels:
+          instance: 'clickhouse-dev'
+          database: 'clickhouse'
+
