@@ -1,0 +1,521 @@
+{
+  "query_1": {
+    "description": "Корневые категории для партнера _ozon",
+    "count": 2,
+    "first_3_results": [
+      {
+        "name": "Книги",
+        "total_products": 300,
+        "level": 1,
+        "path": "Книги",
+        "category_id": "16500",
+        "partner": "_ozon"
+      },
+      {
+        "name": "Музыка и видео",
+        "total_products": 300,
+        "level": 1,
+        "path": "Музыка и видео",
+        "category_id": "13100",
+        "partner": "_ozon"
+      }
+    ],
+    "index_usage": "FETCH + IXSCAN (использован индекс: partner_level_idx, ключи: {'partner': 1, 'level': 1})",
+    "execution_stats": {
+      "executionSuccess": true,
+      "nReturned": 2,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 2,
+      "totalDocsExamined": 2,
+      "executionStages": {
+        "stage": "FETCH",
+        "nReturned": 2,
+        "executionTimeMillisEstimate": 0,
+        "works": 4,
+        "advanced": 2,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 2,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 2,
+          "executionTimeMillisEstimate": 0,
+          "works": 3,
+          "advanced": 2,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "partner": 1,
+            "level": 1
+          },
+          "indexName": "partner_level_idx",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "partner": [],
+            "level": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "partner": [
+              "[\"_ozon\", \"_ozon\"]"
+            ],
+            "level": [
+              "[1, 1]"
+            ]
+          },
+          "keysExamined": 2,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      },
+      "allPlansExecution": [
+        {
+          "nReturned": 2,
+          "executionTimeMillisEstimate": 0,
+          "totalKeysExamined": 2,
+          "totalDocsExamined": 2,
+          "score": 2.6668666666666665,
+          "executionStages": {
+            "stage": "FETCH",
+            "nReturned": 2,
+            "executionTimeMillisEstimate": 0,
+            "works": 3,
+            "advanced": 2,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "docsExamined": 2,
+            "alreadyHasObj": 0,
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nReturned": 2,
+              "executionTimeMillisEstimate": 0,
+              "works": 3,
+              "advanced": 2,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 1,
+              "keyPattern": {
+                "partner": 1,
+                "level": 1
+              },
+              "indexName": "partner_level_idx",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "partner": [],
+                "level": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "partner": [
+                  "[\"_ozon\", \"_ozon\"]"
+                ],
+                "level": [
+                  "[1, 1]"
+                ]
+              },
+              "keysExamined": 2,
+              "seeks": 1,
+              "dupsTested": 0,
+              "dupsDropped": 0
+            }
+          }
+        },
+        {
+          "nReturned": 2,
+          "executionTimeMillisEstimate": 0,
+          "totalKeysExamined": 2,
+          "totalDocsExamined": 2,
+          "score": 2.6668666666666665,
+          "executionStages": {
+            "stage": "FETCH",
+            "filter": {
+              "partner": {
+                "$eq": "_ozon"
+              }
+            },
+            "nReturned": 2,
+            "executionTimeMillisEstimate": 0,
+            "works": 3,
+            "advanced": 2,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 0,
+            "isEOF": 1,
+            "docsExamined": 2,
+            "alreadyHasObj": 0,
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nReturned": 2,
+              "executionTimeMillisEstimate": 0,
+              "works": 3,
+              "advanced": 2,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 1,
+              "restoreState": 0,
+              "isEOF": 1,
+              "keyPattern": {
+                "level": 1
+              },
+              "indexName": "level_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "level": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "level": [
+                  "[1, 1]"
+                ]
+              },
+              "keysExamined": 2,
+              "seeks": 1,
+              "dupsTested": 0,
+              "dupsDropped": 0
+            }
+          }
+        },
+        {
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "totalKeysExamined": 3,
+          "totalDocsExamined": 3,
+          "score": 1.0002,
+          "executionStages": {
+            "stage": "FETCH",
+            "filter": {
+              "level": {
+                "$eq": 1
+              }
+            },
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 3,
+            "advanced": 0,
+            "needTime": 3,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 0,
+            "isEOF": 0,
+            "docsExamined": 3,
+            "alreadyHasObj": 0,
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nReturned": 3,
+              "executionTimeMillisEstimate": 0,
+              "works": 3,
+              "advanced": 3,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 1,
+              "restoreState": 0,
+              "isEOF": 0,
+              "keyPattern": {
+                "partner": 1,
+                "category_id": 1
+              },
+              "indexName": "partner_1_category_id_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "partner": [],
+                "category_id": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "partner": [
+                  "[\"_ozon\", \"_ozon\"]"
+                ],
+                "category_id": [
+                  "[MinKey, MaxKey]"
+                ]
+              },
+              "keysExamined": 3,
+              "seeks": 1,
+              "dupsTested": 0,
+              "dupsDropped": 0
+            }
+          }
+        },
+        {
+          "nReturned": 0,
+          "executionTimeMillisEstimate": 0,
+          "totalKeysExamined": 3,
+          "totalDocsExamined": 3,
+          "score": 1.0002,
+          "executionStages": {
+            "stage": "FETCH",
+            "filter": {
+              "level": {
+                "$eq": 1
+              }
+            },
+            "nReturned": 0,
+            "executionTimeMillisEstimate": 0,
+            "works": 3,
+            "advanced": 0,
+            "needTime": 3,
+            "needYield": 0,
+            "saveState": 1,
+            "restoreState": 0,
+            "isEOF": 0,
+            "docsExamined": 3,
+            "alreadyHasObj": 0,
+            "inputStage": {
+              "stage": "IXSCAN",
+              "nReturned": 3,
+              "executionTimeMillisEstimate": 0,
+              "works": 3,
+              "advanced": 3,
+              "needTime": 0,
+              "needYield": 0,
+              "saveState": 1,
+              "restoreState": 0,
+              "isEOF": 0,
+              "keyPattern": {
+                "partner": 1
+              },
+              "indexName": "partner_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "partner": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "partner": [
+                  "[\"_ozon\", \"_ozon\"]"
+                ]
+              },
+              "keysExamined": 3,
+              "seeks": 1,
+              "dupsTested": 0,
+              "dupsDropped": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "query_2": {
+    "description": "Подкатегории в Строительство и ремонт",
+    "count": 540,
+    "first_3_results": [
+      {
+        "name": "Поликарбонат и оргстекло",
+        "total_products": 300,
+        "level": 5,
+        "path": "Строительство и ремонт/Строительные материалы/Облицовочные материалы/Пластиковые материалы/Поликарбонат и оргстекло",
+        "category_id": "34778",
+        "partner": "_ozon"
+      },
+      {
+        "name": "Печи и комплектующие",
+        "total_products": 300,
+        "level": 3,
+        "path": "Строительство и ремонт/Отопление/Печи и комплектующие",
+        "category_id": "10342",
+        "partner": "_ozon"
+      },
+      {
+        "name": "Конструкционные материалы",
+        "total_products": 300,
+        "level": 4,
+        "path": "Строительство и ремонт/Строительные материалы/Облицовочные материалы/Конструкционные материалы",
+        "category_id": "36159",
+        "partner": "_ozon"
+      }
+    ],
+    "index_usage": "FETCH + IXSCAN (использован индекс: path_array_idx, ключи: {'path_array': 1})",
+    "execution_stats": {
+      "executionSuccess": true,
+      "nReturned": 540,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 540,
+      "totalDocsExamined": 540,
+      "executionStages": {
+        "stage": "FETCH",
+        "nReturned": 540,
+        "executionTimeMillisEstimate": 0,
+        "works": 541,
+        "advanced": 540,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 540,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 540,
+          "executionTimeMillisEstimate": 0,
+          "works": 541,
+          "advanced": 540,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "path_array": 1
+          },
+          "indexName": "path_array_idx",
+          "isMultiKey": true,
+          "multiKeyPaths": {
+            "path_array": [
+              "path_array"
+            ]
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "path_array": [
+              "[\"Строительство и ремонт\", \"Строительство и ремонт\"]"
+            ]
+          },
+          "keysExamined": 540,
+          "seeks": 1,
+          "dupsTested": 540,
+          "dupsDropped": 0
+        }
+      },
+      "allPlansExecution": []
+    }
+  },
+  "query_3": {
+    "description": "Топ-10 категорий по количеству товаров",
+    "count": 10,
+    "first_3_results": [
+      {
+        "name": "Мебель медицинская",
+        "total_products": 300,
+        "level": 2,
+        "path": "Аптека/Мебель медицинская",
+        "category_id": "35290",
+        "partner": "_ozon"
+      },
+      {
+        "name": "SUP-доски и аксессуары",
+        "total_products": 300,
+        "level": 3,
+        "path": "Спорт и отдых/Водный спорт и отдых на воде/SUP-доски и аксессуары",
+        "category_id": "34409",
+        "partner": "_ozon"
+      },
+      {
+        "name": "Компрессионные повязки и рукава",
+        "total_products": 300,
+        "level": 3,
+        "path": "Спорт и отдых/Спортивная защита и экипировка/Компрессионные повязки и рукава",
+        "category_id": "6289",
+        "partner": "_ozon"
+      }
+    ],
+    "index_usage": "LIMIT + FETCH + IXSCAN (использован индекс: total_products_idx, ключи: {'metadata.total_products': 1})",
+    "execution_stats": {
+      "executionSuccess": true,
+      "nReturned": 10,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 10,
+      "totalDocsExamined": 10,
+      "executionStages": {
+        "stage": "LIMIT",
+        "nReturned": 10,
+        "executionTimeMillisEstimate": 0,
+        "works": 11,
+        "advanced": 10,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "limitAmount": 10,
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 10,
+          "executionTimeMillisEstimate": 0,
+          "works": 10,
+          "advanced": 10,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 0,
+          "docsExamined": 10,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 10,
+            "executionTimeMillisEstimate": 0,
+            "works": 10,
+            "advanced": 10,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 0,
+            "keyPattern": {
+              "metadata.total_products": 1
+            },
+            "indexName": "total_products_idx",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "metadata.total_products": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "backward",
+            "indexBounds": {
+              "metadata.total_products": [
+                "[MaxKey, MinKey]"
+              ]
+            },
+            "keysExamined": 10,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      },
+      "allPlansExecution": []
+    }
+  }
+}

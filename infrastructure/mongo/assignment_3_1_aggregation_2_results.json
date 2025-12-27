@@ -1,0 +1,159 @@
+{
+  "assignment": "3.1",
+  "aggregation": "Агрегация 2",
+  "timestamp": "2025-12-27T22:11:25.634747",
+  "aggregation_name": "Иерархическая статистика по уровням категорий",
+  "execution_time_seconds": 2.48865,
+  "results": [
+    {
+      "products_count": 158566,
+      "level": 1,
+      "category_name": "Строительство и ремонт"
+    },
+    {
+      "products_count": 144499,
+      "level": 1,
+      "category_name": "Дом и сад"
+    },
+    {
+      "products_count": 119483,
+      "level": 1,
+      "category_name": "Автотовары"
+    },
+    {
+      "products_count": 78327,
+      "level": 1,
+      "category_name": "Ozon fresh"
+    },
+    {
+      "products_count": 72323,
+      "level": 1,
+      "category_name": "Спорт и отдых"
+    },
+    {
+      "products_count": 66380,
+      "level": 1,
+      "category_name": "Хобби и творчество"
+    },
+    {
+      "products_count": 65984,
+      "level": 1,
+      "category_name": "Электроника"
+    },
+    {
+      "products_count": 63366,
+      "level": 1,
+      "category_name": "Продукты питания"
+    },
+    {
+      "products_count": 62400,
+      "level": 1,
+      "category_name": "Красота и здоровье"
+    },
+    {
+      "products_count": 60031,
+      "level": 1,
+      "category_name": "Аптека"
+    },
+    {
+      "products_count": 56793,
+      "level": 1,
+      "category_name": "Детские товары"
+    },
+    {
+      "products_count": 54351,
+      "level": 1,
+      "category_name": "Бытовая техника"
+    },
+    {
+      "products_count": 52777,
+      "level": 1,
+      "category_name": "Товары для животных"
+    },
+    {
+      "products_count": 51538,
+      "level": 1,
+      "category_name": "Одежда"
+    },
+    {
+      "products_count": 44811,
+      "level": 1,
+      "category_name": "Туризм, рыбалка, охота"
+    },
+    {
+      "products_count": 43606,
+      "level": 1,
+      "category_name": "Канцелярские товары"
+    },
+    {
+      "products_count": 38442,
+      "level": 1,
+      "category_name": "Аксессуары"
+    },
+    {
+      "products_count": 18900,
+      "level": 1,
+      "category_name": "Мебель"
+    },
+    {
+      "products_count": 18600,
+      "level": 1,
+      "category_name": "Обувь"
+    },
+    {
+      "products_count": 16675,
+      "level": 1,
+      "category_name": "Антиквариат и коллекционирование"
+    },
+    {
+      "products_count": 15600,
+      "level": 1,
+      "category_name": "Книги"
+    },
+    {
+      "products_count": 12411,
+      "level": 1,
+      "category_name": "Бытовая химия и гигиена"
+    },
+    {
+      "products_count": 9000,
+      "level": 1,
+      "category_name": "Товары для взрослых"
+    },
+    {
+      "products_count": 8864,
+      "level": 1,
+      "category_name": "Игры и консоли"
+    },
+    {
+      "products_count": 8586,
+      "level": 1,
+      "category_name": "Ювелирные украшения"
+    },
+    {
+      "products_count": 6600,
+      "level": 1,
+      "category_name": "Музыка и видео"
+    },
+    {
+      "products_count": 3600,
+      "level": 1,
+      "category_name": "Товары для курения и аксессуары"
+    },
+    {
+      "products_count": 2236,
+      "level": 1,
+      "category_name": "Цифровые товары"
+    },
+    {
+      "products_count": 300,
+      "level": 1,
+      "category_name": "Автомобили"
+    },
+    {
+      "products_count": 41419,
+      "level": 2,
+      "category_name": "Запчасти для легковых автомобилей"
+    }
+  ]
+}

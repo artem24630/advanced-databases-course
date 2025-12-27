@@ -40,6 +40,27 @@ services:
     networks:
       - monitoring
 
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb-dev
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongouser
+      MONGO_INITDB_ROOT_PASSWORD: SecurePassword123
+      MONGO_INITDB_DATABASE: ecom_catalog
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ../mongo:/data/import
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - monitoring
+
   # Веб-интерфейс для ClickHouse
   clickhouse-ui:
     image: spoonest/clickhouse-tabix-web-client:latest
@@ -129,6 +150,7 @@ volumes:
   prometheus_data:
   grafana_data:
   clickhouse_data:
+  mongodb_data:
 
 networks:
   monitoring:
